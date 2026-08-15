@@ -1,0 +1,4212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>NAVIGO - Rent & Earn</title>
+
+<style>
+
+/* ==============================
+   RESET
+================================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #101828;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* ==============================
+   COLORS
+================================ */
+
+:root {
+    --purple: #635bff;
+    --purple2: #8b5cf6;
+    --dark: #101828;
+    --text: #344054;
+    --muted: #667085;
+    --border: #e4e7ec;
+    --white: #ffffff;
+    --green: #12b76a;
+    --orange: #f79009;
+}
+
+
+/* ==============================
+   NAVBAR
+================================ */
+
+.navbar {
+    height: 70px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-weight: 900;
+    font-size: 18px;
+}
+
+.logo-box {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        var(--purple),
+        var(--purple2)
+    );
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo small {
+    display: block;
+    color: #98a2b3;
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links button {
+    border: none;
+    background: none;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+
+/* ==============================
+   BUTTONS
+================================ */
+
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-weight: 700;
+}
+
+.primary {
+    background: linear-gradient(
+        135deg,
+        var(--purple),
+        var(--purple2)
+    );
+    color: white;
+}
+
+.dark {
+    background: var(--dark);
+    color: white;
+}
+
+.light {
+    background: white;
+    color: var(--dark);
+    border: 1px solid var(--border);
+}
+
+
+/* ==============================
+   HERO
+================================ */
+
+.hero {
+    min-height: 620px;
+
+    padding: 70px 7%;
+
+    display: grid;
+    grid-template-columns: 1fr 450px;
+
+    gap: 50px;
+    align-items: center;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            #8b5cf655,
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #312e81
+        );
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 0.95;
+    letter-spacing: -4px;
+
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #d0d5dd;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.eyebrow {
+    color: #a78bfa;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 900;
+}
+
+
+/* ==============================
+   SEARCH BOX
+================================ */
+
+.search-box {
+    background: white;
+    color: var(--dark);
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 30px 80px #0006;
+}
+
+.search-box h2 {
+    margin-bottom: 20px;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.field label {
+    display: block;
+
+    font-size: 9px;
+    font-weight: 900;
+
+    margin-bottom: 6px;
+
+    color: var(--muted);
+}
+
+.field input,
+.field select {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    outline: none;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+
+/* ==============================
+   SECTIONS
+================================ */
+
+.section {
+    padding: 70px 7%;
+}
+
+.section-title {
+    text-align: center;
+
+    max-width: 700px;
+
+    margin: 0 auto 40px;
+}
+
+.section-title h2 {
+    font-size: 40px;
+    margin: 12px 0;
+}
+
+.section-title p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   STEPS
+================================ */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.step {
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 25px;
+}
+
+.step-number {
+    color: var(--purple);
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.step p {
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   VEHICLES
+================================ */
+
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.vehicle {
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+.vehicle-image {
+    height: 180px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #f2f4f7
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 75px;
+
+    position: relative;
+}
+
+.verified {
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+
+    background: #101828;
+    color: white;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 8px;
+}
+
+.vehicle-body {
+    padding: 18px;
+}
+
+.vehicle-body h3 {
+    margin-bottom: 8px;
+}
+
+.vehicle-body p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.vehicle-bottom {
+    border-top: 1px solid var(--border);
+
+    margin-top: 15px;
+    padding-top: 14px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vehicle-price {
+    font-size: 20px;
+    font-weight: 900;
+}
+
+
+/* ==============================
+   EARN SECTION
+================================ */
+
+.earn-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+.earn-card {
+    background:
+        linear-gradient(
+            135deg,
+            #111827,
+            #312e81
+        );
+
+    color: white;
+
+    padding: 40px;
+
+    border-radius: 20px;
+}
+
+.earn-card p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+.info-card {
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    padding: 40px;
+}
+
+.info-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+
+/* ==============================
+   FOOTER
+================================ */
+
+.footer {
+    background: #101828;
+
+    color: white;
+
+    padding: 35px 7%;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/* ==============================
+   DASHBOARD
+================================ */
+
+.dashboard {
+    display: none;
+}
+
+.sidebar {
+    position: fixed;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 250px;
+
+    background: #111827;
+
+    color: white;
+
+    padding: 20px 14px;
+
+    z-index: 200;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar .logo {
+    color: white;
+    padding-bottom: 25px;
+}
+
+.mode {
+    background: #ffffff12;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+
+    margin-bottom: 15px;
+}
+
+.sidebar-menu {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.menu-title {
+    color: #667085;
+
+    font-size: 9px;
+
+    margin: 15px 8px 6px;
+
+    letter-spacing: 1px;
+}
+
+.menu-item {
+    width: 100%;
+
+    border: none;
+
+    background: transparent;
+
+    color: #cbd5e1;
+
+    text-align: left;
+
+    padding: 11px;
+
+    border-radius: 9px;
+
+    margin-bottom: 3px;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #ffffff12;
+    color: white;
+}
+
+.sidebar-bottom {
+    border-top: 1px solid #ffffff15;
+    padding-top: 10px;
+}
+
+.sidebar-bottom button {
+    width: 100%;
+
+    border: none;
+
+    background: none;
+
+    color: #cbd5e1;
+
+    text-align: left;
+
+    padding: 11px;
+}
+
+
+/* ==============================
+   DASHBOARD MAIN
+================================ */
+
+.dashboard-main {
+    margin-left: 250px;
+    min-height: 100vh;
+}
+
+.dashboard-top {
+    height: 68px;
+
+    background: white;
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 50;
+}
+
+.dashboard-content {
+    padding: 25px 30px 60px;
+}
+
+.page-title {
+    margin-bottom: 25px;
+}
+
+.page-title h1 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.page-title p {
+    color: var(--muted);
+}
+
+
+/* ==============================
+   STATS
+================================ */
+
+.stats {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    padding: 20px;
+}
+
+.stat small {
+    color: var(--muted);
+}
+
+.stat h2 {
+    margin: 8px 0;
+}
+
+
+/* ==============================
+   DASHBOARD CARD
+================================ */
+
+.d-card {
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    margin-bottom: 20px;
+
+    overflow: hidden;
+}
+
+.d-card-head {
+    padding: 18px;
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+
+    justify-content: space-between;
+}
+
+.d-card-body {
+    padding: 20px;
+}
+
+
+/* ==============================
+   MODAL
+================================ */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    background: #0008;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 500;
+
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+
+    width: min(600px, 100%);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    border-radius: 18px;
+
+    padding: 25px;
+}
+
+.modal-head {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.close {
+    border: none;
+
+    background: #f2f4f7;
+
+    width: 35px;
+    height: 35px;
+
+    border-radius: 8px;
+
+    font-size: 20px;
+}
+
+
+/* ==============================
+   TOAST
+================================ */
+
+.toast {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    background: #101828;
+
+    color: white;
+
+    padding: 14px 18px;
+
+    border-radius: 10px;
+
+    display: none;
+
+    z-index: 600;
+}
+
+.toast.show {
+    display: block;
+}
+
+
+/* ==============================
+   MOBILE
+================================ */
+
+@media(max-width: 900px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .earn-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width: 650px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .vehicle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .hero {
+        padding: 50px 20px;
+    }
+
+    .section {
+        padding: 50px 20px;
+    }
+
+    .dashboard-main {
+        margin-left: 0;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: 0.25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     PUBLIC WEBSITE
+===================================================== -->
+
+<div id="publicWebsite">
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-box">
+                N
+            </div>
+
+            <div>
+
+                NAVIGO
+
+                <small>
+                    MOVE YOUR WAY
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <nav class="nav-links">
+
+            <button onclick="scrollToSection('vehicles')">
+                Discover
+            </button>
+
+            <button onclick="openSignup('owner')">
+                Earn with your vehicle
+            </button>
+
+            <button onclick="scrollToSection('how')">
+                How it works
+            </button>
+
+            <button onclick="showMessage('Safety & Support coming soon')">
+                Safety & Support
+            </button>
+
+        </nav>
+
+
+        <div class="nav-buttons">
+
+            <button
+                class="btn light"
+                onclick="openLogin()">
+
+                Log in
+
+            </button>
+
+
+            <button
+                class="btn primary"
+                onclick="openSignup('renter')">
+
+                Get Started
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div>
+
+            <div class="eyebrow">
+                INDIA'S VEHICLE RENTAL MARKETPLACE
+            </div>
+
+
+            <h1>
+
+                Rent a ride.
+
+                <br>
+
+                Or
+                <span>
+                    earn from yours.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                NAVIGO connects verified
+                vehicle owners with people
+                who need bikes and cars.
+
+                <br><br>
+
+                One account can
+                <b>rent</b> and
+                <b>earn.</b>
+
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <h2>
+                Find a vehicle
+            </h2>
+
+
+            <div class="search-grid">
+
+                <div class="field">
+
+                    <label>
+                        LOCATION
+                    </label>
+
+                    <input
+                        id="homeLocation"
+                        placeholder="Tirupati">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        VEHICLE
+                    </label>
+
+                    <select id="homeVehicleType">
+
+                        <option value="all">
+                            Bike or Car
+                        </option>
+
+                        <option value="bike">
+                            Bike
+                        </option>
+
+                        <option value="car">
+                            Car
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        PICKUP
+                    </label>
+
+                    <input type="date">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        RETURN
+                    </label>
+
+                    <input type="date">
+
+                </div>
+
+
+                <div class="full">
+
+                    <button
+                        class="btn primary"
+                        style="width:100%"
+                        onclick="openRenterDashboard()">
+
+                        Search Vehicles →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section
+        class="section"
+        id="how">
+
+        <div class="section-title">
+
+            <div class="eyebrow">
+                ONE ACCOUNT
+            </div>
+
+            <h2>
+                Rent when you need.
+                Earn when you don't.
+            </h2>
+
+            <p>
+                NAVIGO supports both sides
+                of the marketplace.
+            </p>
+
+        </div>
+
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <h3>
+                    Create account
+                </h3>
+
+                <p>
+                    Create your NAVIGO account
+                    and complete identity
+                    verification.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <h3>
+                    Rent or list
+                </h3>
+
+                <p>
+                    Rent a verified vehicle
+                    or list your own bike
+                    or car.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <h3>
+                    Pay or earn
+                </h3>
+
+                <p>
+                    Complete booking,
+                    payment, handover,
+                    return and payout.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VEHICLES -->
+
+    <section
+        class="section"
+        id="vehicles">
+
+        <div class="section-title">
+
+            <div class="eyebrow">
+                POPULAR VEHICLES
+            </div>
+
+            <h2>
+                Choose your next ride
+            </h2>
+
+            <p>
+                Verified bikes and cars
+                available for rental.
+            </p>
+
+        </div>
+
+
+        <div
+            class="vehicle-grid"
+            id="homeVehicles">
+
+        </div>
+
+    </section>
+
+
+    <!-- OWNER -->
+
+    <section class="section">
+
+        <div class="earn-grid">
+
+            <div class="earn-card">
+
+                <div class="eyebrow">
+                    EARN WITH NAVIGO
+                </div>
+
+                <h2>
+                    Turn your unused
+                    vehicle into income.
+                </h2>
+
+                <p>
+                    List your bike or car,
+                    set your price and
+                    receive rental requests.
+                </p>
+
+                <button
+                    class="btn primary"
+                    onclick="openSignup('owner')">
+
+                    List My Vehicle →
+
+                </button>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <h2>
+                    🔐 Trust & Authorization
+                </h2>
+
+                <p>
+                    Renters complete identity
+                    and driving authorization
+                    checks.
+                </p>
+
+                <p>
+                    Owners submit RC,
+                    insurance and vehicle
+                    information.
+                </p>
+
+                <p>
+                    Bookings, payments,
+                    deposits, handover,
+                    returns and reviews
+                    stay connected.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <b>
+            NAVIGO
+        </b>
+
+        <span>
+            Rent • Ride • Earn
+        </span>
+
+    </footer>
+
+</div>
+
+
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
+<div
+    id="dashboard"
+    class="dashboard">
+
+</div>
+
+
+
+<!-- =====================================================
+     MODAL
+===================================================== -->
+
+<div
+    id="modal"
+    class="modal">
+
+    <div
+        id="modalBox"
+        class="modal-box">
+
+    </div>
+
+</div>
+
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast">
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   NAVIGO VEHICLES
+===================================================== */
+
+const vehicles = [
+
+    {
+        id: 1,
+        name: "Royal Enfield Classic 350",
+        type: "bike",
+        icon: "🏍️",
+        owner: "Rahul Kumar",
+        location: "Tirupati",
+        price: 899,
+        rating: 4.9
+    },
+
+    {
+        id: 2,
+        name: "Honda Activa 6G",
+        type: "scooter",
+        icon: "🛵",
+        owner: "Priya Reddy",
+        location: "Tirupati",
+        price: 549,
+        rating: 4.8
+    },
+
+    {
+        id: 3,
+        name: "Hyundai i20",
+        type: "car",
+        icon: "🚗",
+        owner: "Arjun Rao",
+        location: "Tirupati",
+        price: 1899,
+        rating: 4.8
+    },
+
+    {
+        id: 4,
+        name: "Tata Nexon",
+        type: "car",
+        icon: "🚙",
+        owner: "Kiran Kumar",
+        location: "Tirupati",
+        price: 2199,
+        rating: 4.9
+    },
+
+    {
+        id: 5,
+        name: "Yamaha MT-15",
+        type: "bike",
+        icon: "🏍️",
+        owner: "Sandeep",
+        location: "Tirupati",
+        price: 799,
+        rating: 4.7
+    },
+
+    {
+        id: 6,
+        name: "Mahindra Thar",
+        type: "car",
+        icon: "🚙",
+        owner: "Vikram",
+        location: "Tirupati",
+        price: 2999,
+        rating: 4.9
+    }
+
+];
+
+
+/* =====================================================
+   USER
+===================================================== */
+
+let user = null;
+
+let bookings = [];
+
+
+/* =====================================================
+   LOAD USER
+===================================================== */
+
+try {
+
+    const savedUser =
+        localStorage.getItem("navigoUser");
+
+    if (savedUser) {
+
+        user = JSON.parse(savedUser);
+
+    }
+
+} catch (error) {
+
+    user = null;
+
+}
+
+
+/* =====================================================
+   FORMAT MONEY
+===================================================== */
+
+function money(value) {
+
+    return "₹" +
+        Number(value)
+        .toLocaleString("en-IN");
+
+}
+
+
+/* =====================================================
+   VEHICLE CARD
+===================================================== */
+
+function createVehicleCard(vehicle) {
+
+    return `
+
+        <div class="vehicle">
+
+            <div class="vehicle-image">
+
+                <span class="verified">
+                    ✓ VERIFIED
+                </span>
+
+                ${vehicle.icon}
+
+            </div>
+
+
+            <div class="vehicle-body">
+
+                <h3>
+                    ${vehicle.name}
+                </h3>
+
+                <p>
+                    📍 ${vehicle.location}
+                    · ⭐ ${vehicle.rating}
+                </p>
+
+                <p>
+                    Owner:
+                    ${vehicle.owner}
+                </p>
+
+
+                <div class="vehicle-bottom">
+
+                    <div>
+
+                        <div class="vehicle-price">
+                            ${money(vehicle.price)}
+                        </div>
+
+                        <small>
+                            per day
+                        </small>
+
+                    </div>
+
+
+                    <button
+                        class="btn dark"
+                        onclick="
+                        rentVehicle(${vehicle.id})
+                        ">
+
+                        View & Rent
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   LOAD HOME VEHICLES
+===================================================== */
+
+function loadHomeVehicles() {
+
+    const container =
+        document.getElementById(
+            "homeVehicles"
+        );
+
+
+    if (!container) {
+        return;
+    }
+
+
+    container.innerHTML =
+        vehicles
+        .slice(0, 6)
+        .map(createVehicleCard)
+        .join("");
+
+}
+
+
+/* =====================================================
+   OPEN SIGNUP
+===================================================== */
+
+function openSignup(mode) {
+
+    document
+        .getElementById("modal")
+        .classList
+        .add("show");
+
+
+    document
+        .getElementById("modalBox")
+        .innerHTML = `
+
+            <div class="modal-head">
+
+                <h2>
+                    Create NAVIGO Account
+                </h2>
+
+                <button
+                    class="close"
+                    onclick="closeModal()">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+            <p style="
+                color:#667085;
+                margin-bottom:20px;
+            ">
+
+                One account can rent
+                and earn.
+
+            </p>
+
+
+            <div class="search-grid">
+
+                <div class="field">
+
+                    <label>
+                        FULL NAME
+                    </label>
+
+                    <input
+                        id="signupName"
+                        placeholder="Your name">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        MOBILE
+                    </label>
+
+                    <input
+                        id="signupMobile"
+                        placeholder="+91">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        EMAIL
+                    </label>
+
+                    <input
+                        id="signupEmail"
+                        placeholder="you@email.com">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        PASSWORD
+                    </label>
+
+                    <input
+                        id="signupPassword"
+                        type="password">
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label>
+                        I WANT TO
+                    </label>
+
+                    <select id="signupMode">
+
+                        <option value="renter">
+                            Rent vehicles
+                        </option>
+
+                        <option value="owner">
+                            Earn by listing vehicles
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <br>
+
+
+            <button
+                class="btn primary"
+                style="width:100%"
+                onclick="createAccount()">
+
+                Create Account →
+
+            </button>
+
+        `;
+
+
+    document
+        .getElementById("signupMode")
+        .value = mode;
+
+}
+
+
+/* =====================================================
+   CREATE ACCOUNT
+===================================================== */
+
+function createAccount() {
+
+    const name =
+        document
+        .getElementById("signupName")
+        .value
+        .trim();
+
+
+    const mobile =
+        document
+        .getElementById("signupMobile")
+        .value
+        .trim();
+
+
+    const email =
+        document
+        .getElementById("signupEmail")
+        .value
+        .trim();
+
+
+    const mode =
+        document
+        .getElementById("signupMode")
+        .value;
+
+
+    user = {
+
+        name:
+            name || "NAVIGO User",
+
+        mobile:
+            mobile,
+
+        email:
+            email,
+
+        mode:
+            mode,
+
+        verified:
+            false
+
+    };
+
+
+    localStorage.setItem(
+        "navigoUser",
+        JSON.stringify(user)
+    );
+
+
+    closeModal();
+
+
+    openDashboard();
+
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+function openLogin() {
+
+    document
+        .getElementById("modal")
+        .classList
+        .add("show");
+
+
+    document
+        .getElementById("modalBox")
+        .innerHTML = `
+
+            <div class="modal-head">
+
+                <h2>
+                    Login to NAVIGO
+                </h2>
+
+                <button
+                    class="close"
+                    onclick="closeModal()">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    EMAIL / MOBILE
+                </label>
+
+                <input
+                    id="loginValue"
+                    placeholder="
+                    Email or mobile
+                    ">
+
+            </div>
+
+
+            <br>
+
+
+            <div class="field">
+
+                <label>
+                    PASSWORD
+                </label>
+
+                <input
+                    type="password"
+                    placeholder="Password">
+
+            </div>
+
+
+            <br>
+
+
+            <button
+                class="btn primary"
+                style="width:100%"
+                onclick="loginUser()">
+
+                Login →
+
+            </button>
+
+        `;
+
+}
+
+
+/* =====================================================
+   LOGIN USER
+===================================================== */
+
+function loginUser() {
+
+    const value =
+        document
+        .getElementById("loginValue")
+        .value
+        .trim();
+
+
+    user = {
+
+        name:
+            value || "NAVIGO User",
+
+        mobile:
+            value,
+
+        email:
+            value,
+
+        mode:
+            "renter",
+
+        verified:
+            false
+
+    };
+
+
+    localStorage.setItem(
+        "navigoUser",
+        JSON.stringify(user)
+    );
+
+
+    closeModal();
+
+
+    openDashboard();
+
+}
+
+
+/* =====================================================
+   CLOSE MODAL
+===================================================== */
+
+function closeModal() {
+
+    document
+        .getElementById("modal")
+        .classList
+        .remove("show");
+
+}
+
+
+/* =====================================================
+   RENT VEHICLE
+===================================================== */
+
+function rentVehicle(id) {
+
+    const vehicle =
+        vehicles.find(
+            item => item.id === id
+        );
+
+
+    if (!vehicle) {
+        return;
+    }
+
+
+    if (!user) {
+
+        openSignup("renter");
+
+        showMessage(
+            "Create an account first to rent."
+        );
+
+        return;
+
+    }
+
+
+    document
+        .getElementById("modal")
+        .classList
+        .add("show");
+
+
+    document
+        .getElementById("modalBox")
+        .innerHTML = `
+
+            <div class="modal-head">
+
+                <h2>
+                    ${vehicle.icon}
+                    ${vehicle.name}
+                </h2>
+
+                <button
+                    class="close"
+                    onclick="closeModal()">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+            <p>
+                Owner:
+                <b>${vehicle.owner}</b>
+            </p>
+
+            <p>
+                Location:
+                ${vehicle.location}
+            </p>
+
+
+            <br>
+
+
+            <div class="search-grid">
+
+                <div class="field">
+
+                    <label>
+                        PICKUP DATE
+                    </label>
+
+                    <input
+                        id="pickupDate"
+                        type="date">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        RETURN DATE
+                    </label>
+
+                    <input
+                        id="returnDate"
+                        type="date">
+
+                </div>
+
+            </div>
+
+
+            <br>
+
+
+            <div class="d-card">
+
+                <div class="d-card-body">
+
+                    <p>
+                        Rental:
+                        <b>
+                            ${money(vehicle.price)}
+                        </b>
+                        /day
+                    </p>
+
+                    <p>
+                        NAVIGO service:
+                        ₹90
+                    </p>
+
+                    <p>
+                        Security deposit:
+                        ₹3,000
+                    </p>
+
+                    <hr>
+
+                    <h2>
+                        Total:
+                        ${money(
+                            vehicle.price +
+                            90 +
+                            3000
+                        )}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn primary"
+                style="width:100%"
+                onclick="
+                openPayment(${vehicle.id})
+                ">
+
+                Continue to Payment →
+
+            </button>
+
+        `;
+
+}
+
+
+/* =====================================================
+   PAYMENT
+===================================================== */
+
+function openPayment(id) {
+
+    const vehicle =
+        vehicles.find(
+            item => item.id === id
+        );
+
+
+    document
+        .getElementById("modalBox")
+        .innerHTML = `
+
+            <div class="modal-head">
+
+                <h2>
+                    Secure Payment
+                </h2>
+
+                <button
+                    class="close"
+                    onclick="closeModal()">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+            <h1>
+                ${money(
+                    vehicle.price +
+                    90 +
+                    3000
+                )}
+            </h1>
+
+
+            <br>
+
+
+            <div class="field">
+
+                <label>
+                    PAYMENT METHOD
+                </label>
+
+                <select>
+
+                    <option>
+                        UPI
+                    </option>
+
+                    <option>
+                        Debit / Credit Card
+                    </option>
+
+                    <option>
+                        Wallet
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <br>
+
+
+            <div class="field">
+
+                <label>
+                    PAYMENT INFORMATION
+                </label>
+
+                <input
+                    placeholder="
+                    Demo payment information
+                    ">
+
+            </div>
+
+
+            <br>
+
+
+            <button
+                class="btn primary"
+                style="width:100%"
+                onclick="
+                completePayment(${vehicle.id})
+                ">
+
+                Pay & Request Booking
+
+            </button>
+
+        `;
+
+}
+
+
+/* =====================================================
+   COMPLETE PAYMENT
+===================================================== */
+
+function completePayment(id) {
+
+    const vehicle =
+        vehicles.find(
+            item => item.id === id
+        );
+
+
+    bookings.push({
+
+        id:
+            "NVG-" +
+            Math.floor(
+                10000 +
+                Math.random() *
+                90000
+            ),
+
+        vehicle:
+            vehicle.name,
+
+        owner:
+            vehicle.owner,
+
+        amount:
+            vehicle.price + 90,
+
+        status:
+            "Payment completed"
+
+    });
+
+
+    localStorage.setItem(
+        "navigoBookings",
+        JSON.stringify(bookings)
+    );
+
+
+    closeModal();
+
+
+    showMessage(
+        "Payment successful! Booking sent to the vehicle owner."
+    );
+
+
+    openDashboard();
+
+}
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+function openDashboard() {
+
+    document
+        .getElementById(
+            "publicWebsite"
+        )
+        .style
+        .display = "none";
+
+
+    const dashboard =
+        document.getElementById(
+            "dashboard"
+        );
+
+
+    dashboard.style.display =
+        "block";
+
+
+    renderDashboard();
+
+}
+
+
+/* =====================================================
+   RENDER DASHBOARD
+===================================================== */
+
+function renderDashboard() {
+
+    const mode =
+        user.mode || "renter";
+
+
+    dashboard.innerHTML = `
+
+        <aside
+            class="sidebar"
+            id="sidebar">
+
+            <div class="logo">
+
+                <div class="logo-box">
+                    N
+                </div>
+
+                <div>
+
+                    NAVIGO
+
+                    <small>
+                        MOVE YOUR WAY
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="mode">
+
+                ${
+                    mode === "owner"
+                    ? "🏪 OWNER MODE"
+                    : "👤 RENTER MODE"
+                }
+
+                <br>
+
+                <b>
+                    ${user.name}
+                </b>
+
+            </div>
+
+
+            <div class="sidebar-menu">
+
+                <div class="menu-title">
+                    MAIN
+                </div>
+
+
+                <button
+                    class="menu-item active"
+                    onclick="dashboardHome()">
+
+                    🏠 Dashboard
+
+                </button>
+
+
+                ${
+                    mode === "renter"
+                    ? `
+
+                        <button
+                            class="menu-item"
+                            onclick="
+                            findVehicles()
+                            ">
+
+                            🔎 Find Vehicles
+
+                        </button>
+
+
+                        <button
+                            class="menu-item"
+                            onclick="
+                            showBookings()
+                            ">
+
+                            📅 My Bookings
+
+                        </button>
+
+
+                        <div class="menu-title">
+                            RENTAL
+                        </div>
+
+
+                        <button
+                            class="menu-item"
+                            onclick="
+                            showActiveRental()
+                            ">
+
+                            🚗 Active Rental
+
+                        </button>
+
+
+                        <button
+                            class="menu-item"
+                            onclick="
+                            showHandover()
+                            ">
+
+                            🤝 Pickup & Handover
+
+                        </button>
+
+
+                        <button
+                            class="menu-item"
+                            onclick="
+                            showReturn()
+                            ">
+
+                            ↩️ Return Vehicle
+
+                        </button>
+
+
+                        <button
+                            class="menu-item"
+                            onclick="
+                            showPayments()
+                            ">
+
+                            💳 Payments
+
+                        </button>
+
+                    `
+                    : `
+
+                        <button
+                            class="menu-item"
+                            onclick="
+                            showMyVehicles()
+                            ">
+
+                            🚘 My Vehicles
+
+                        </button>
+
+
+                        <button
+                            class="menu-item"
+                            onclick="
+                            showRequests()
+                            ">
+
+                            📥 Rental Requests
+
+                        </button>
+
+
+                        <div class="menu-title">
+                            BUSINESS
+                        </div>
+
+
+                        <button
+                            class="menu-item"
+                            onclick="
+                            showEarnings()
+                            ">
+
+                            💰 Earnings
+
+                        </button>
+
+
+                        <button
+                            class="menu-item"
+                            onclick="
+                            showPayouts()
+                            ">
+
+                            🏦 Payouts
+
+                        </button>
+
+                    `
+                }
+
+
+                <div class="menu-title">
+                    ACCOUNT
+                </div>
+
+
+                <button
+                    class="menu-item"
+                    onclick="
+                    showVerification()
+                    ">
+
+                    🪪 Verification
+
+                </button>
+
+
+                <button
+                    class="menu-item"
+                    onclick="
+                    showProfile()
+                    ">
+
+                    👤 Profile
+
+                </button>
+
+
+                <button
+                    class="menu-item"
+                    onclick="
+                    showMessage('Messages coming soon')
+                    ">
+
+                    💬 Messages
+
+                </button>
+
+
+                <button
+                    class="menu-item"
+                    onclick="
+                    showMessage('Support coming soon')
+                    ">
+
+                    🛟 Support
+
+                </button>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <button
+                    onclick="
+                    switchMode()
+                    ">
+
+                    ⇄ Switch to ${
+                        mode === "owner"
+                        ? "Renter"
+                        : "Owner"
+                    }
+
+                </button>
+
+
+                <button
+                    onclick="
+                    logout()
+                    ">
+
+                    ↪ Logout
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-top">
+
+                <b>
+                    NAVIGO
+                    /
+                    ${mode}
+                </b>
+
+
+                <button
+                    class="btn light"
+                    onclick="
+                    showMessage(
+                    'No new notifications'
+                    )
+                    ">
+
+                    🔔
+
+                </button>
+
+            </header>
+
+
+            <div
+                class="dashboard-content"
+                id="dashboardContent">
+
+            </div>
+
+        </main>
+
+    `;
+
+
+    dashboardHome();
+
+}
+
+
+/* =====================================================
+   DASHBOARD HOME
+===================================================== */
+
+function dashboardHome() {
+
+    const mode =
+        user.mode || "renter";
+
+
+    const content =
+        document.getElementById(
+            "dashboardContent"
+        );
+
+
+    if (mode === "owner") {
+
+        content.innerHTML = `
+
+            <div class="page-title">
+
+                <div class="eyebrow">
+                    OWNER DASHBOARD
+                </div>
+
+                <h1>
+                    Welcome,
+                    ${user.name}
+                </h1>
+
+                <p>
+                    Manage vehicles,
+                    rental requests,
+                    earnings and payouts.
+                </p>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat">
+
+                    <small>
+                        My Vehicles
+                    </small>
+
+                    <h2>
+                        2
+                    </h2>
+
+                    <span>
+                        Listed
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <small>
+                        Requests
+                    </small>
+
+                    <h2>
+                        4
+                    </h2>
+
+                    <span>
+                        Need attention
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <small>
+                        Earnings
+                    </small>
+
+                    <h2>
+                        ₹38,450
+                    </h2>
+
+                    <span>
+                        This month
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <small>
+                        Rating
+                    </small>
+
+                    <h2>
+                        4.9 ⭐
+                    </h2>
+
+                    <span>
+                        Excellent
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="d-card">
+
+                <div class="d-card-head">
+
+                    <h2>
+                        Rental Requests
+                    </h2>
+
+                </div>
+
+
+                ${ownerRequest(
+                    "Dharani",
+                    "Royal Enfield Classic 350",
+                    "₹1,978"
+                )}
+
+
+                ${ownerRequest(
+                    "Sneha",
+                    "Honda Activa 6G",
+                    "₹549"
+                )}
+
+            </div>
+
+
+            <div class="d-card">
+
+                <div class="d-card-head">
+
+                    <h2>
+                        Quick Actions
+                    </h2>
+
+                </div>
+
+
+                <div class="d-card-body">
+
+                    <button
+                        class="btn primary"
+                        onclick="
+                        showMyVehicles()
+                        ">
+
+                        + Add Vehicle
+
+                    </button>
+
+                    <button
+                        class="btn dark"
+                        onclick="
+                        showEarnings()
+                        ">
+
+                        View Earnings
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    content.innerHTML = `
+
+        <div class="page-title">
+
+            <div class="eyebrow">
+                RENTER DASHBOARD
+            </div>
+
+            <h1>
+                Welcome,
+                ${user.name}
+            </h1>
+
+            <p>
+                Find vehicles,
+                manage bookings and
+                payments.
+            </p>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <small>
+                    My Bookings
+                </small>
+
+                <h2>
+                    ${bookings.length}
+                </h2>
+
+                <span>
+                    Total
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <small>
+                    Active Rental
+                </small>
+
+                <h2>
+                    1
+                </h2>
+
+                <span>
+                    Currently active
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <small>
+                    Total Spent
+                </small>
+
+                <h2>
+                    ₹8,420
+                </h2>
+
+                <span>
+                    Paid
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <small>
+                    Verification
+                </small>
+
+                <h2>
+                    Pending
+                </h2>
+
+                <span>
+                    Complete KYC
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="d-card">
+
+            <div class="d-card-head">
+
+                <h2>
+                    Recommended Vehicles
+                </h2>
+
+                <button
+                    class="btn light"
+                    onclick="
+                    findVehicles()
+                    ">
+
+                    View All
+
+                </button>
+
+            </div>
+
+
+            <div class="d-card-body">
+
+                <div class="vehicle-grid">
+
+                    ${vehicles
+                        .slice(0, 3)
+                        .map(
+                            createVehicleCard
+                        )
+                        .join("")}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   OWNER REQUEST
+===================================================== */
+
+function ownerRequest(
+    name,
+    vehicle,
+    amount
+) {
+
+    return `
+
+        <div
+            style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:15px;
+            padding:18px;
+            border-bottom:1px solid #eaecf0;
+            ">
+
+            <div>
+
+                <b>
+                    ${name}
+                </b>
+
+                <div
+                    style="
+                    color:#667085;
+                    font-size:12px;
+                    margin-top:5px;
+                    ">
+
+                    ${vehicle}
+
+                </div>
+
+                <div
+                    style="
+                    color:#667085;
+                    font-size:11px;
+                    margin-top:4px;
+                    ">
+
+                    ${amount}
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <button
+                    class="btn light"
+                    onclick="
+                    showMessage(
+                    'Request rejected'
+                    )
+                    ">
+
+                    Reject
+
+                </button>
+
+
+                <button
+                    class="btn primary"
+                    onclick="
+                    showMessage(
+                    'Request accepted'
+                    )
+                    ">
+
+                    Accept
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   FIND VEHICLES
+===================================================== */
+
+function findVehicles() {
+
+    const content =
+        document.getElementById(
+            "dashboardContent"
+        );
+
+
+    content.innerHTML = `
+
+        <div class="page-title">
+
+            <div class="eyebrow">
+                RENT A VEHICLE
+            </div>
+
+            <h1>
+                Find Vehicles
+            </h1>
+
+            <p>
+                Search verified bikes
+                and cars.
+            </p>
+
+        </div>
+
+
+        <div class="d-card">
+
+            <div class="d-card-body">
+
+                <div class="search-grid">
+
+                    <div class="field">
+
+                        <label>
+                            SEARCH
+                        </label>
+
+                        <input
+                            id="dashSearch"
+                            placeholder="
+                            Search bike,
+                            car or owner
+                            "
+                            oninput="
+                            filterDashboardVehicles()
+                            ">
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            TYPE
+                        </label>
+
+                        <select
+                            id="dashType"
+                            onchange="
+                            filterDashboardVehicles()
+                            ">
+
+                            <option value="all">
+                                All
+                            </option>
+
+                            <option value="bike">
+                                Bike
+                            </option>
+
+                            <option value="scooter">
+                                Scooter
+                            </option>
+
+                            <option value="car">
+                                Car
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="vehicle-grid"
+            id="dashboardVehicles">
+
+            ${vehicles
+                .map(createVehicleCard)
+                .join("")}
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+function filterDashboardVehicles() {
+
+    const text =
+        document
+        .getElementById("dashSearch")
+        .value
+        .toLowerCase();
+
+
+    const type =
+        document
+        .getElementById("dashType")
+        .value;
+
+
+    const filtered =
+        vehicles.filter(
+            vehicle => {
+
+                const searchText =
+                    (
+                        vehicle.name +
+                        vehicle.owner +
+                        vehicle.location
+                    )
+                    .toLowerCase();
+
+
+                return (
+
+                    searchText.includes(
+                        text
+                    )
+
+                    &&
+
+                    (
+                        type === "all" ||
+                        vehicle.type === type
+                    )
+
+                );
+
+            }
+        );
+
+
+    document
+        .getElementById(
+            "dashboardVehicles"
+        )
+        .innerHTML =
+        filtered
+        .map(createVehicleCard)
+        .join("");
+
+}
+
+
+/* =====================================================
+   BOOKINGS
+===================================================== */
+
+function showBookings() {
+
+    const content =
+        document.getElementById(
+            "dashboardContent"
+        );
+
+
+    content.innerHTML = `
+
+        <div class="page-title">
+
+            <h1>
+                My Bookings
+            </h1>
+
+            <p>
+                Your rental history.
+            </p>
+
+        </div>
+
+
+        <div class="d-card">
+
+            ${
+                bookings.length === 0
+
+                ?
+
+                `
+
+                <div class="d-card-body">
+
+                    <h2>
+                        No bookings yet
+                    </h2>
+
+                    <br>
+
+                    <button
+                        class="btn primary"
+                        onclick="
+                        findVehicles()
+                        ">
+
+                        Find Vehicle
+
+                    </button>
+
+                </div>
+
+                `
+
+                :
+
+                bookings.map(
+                    booking => `
+
+                    <div
+                        style="
+                        padding:20px;
+                        border-bottom:
+                        1px solid #eaecf0;
+                        ">
+
+                        <h3>
+                            ${booking.vehicle}
+                        </h3>
+
+                        <p>
+                            Owner:
+                            ${booking.owner}
+                        </p>
+
+                        <p>
+                            Amount:
+                            ${money(
+                                booking.amount
+                            )}
+                        </p>
+
+                        <p>
+                            Status:
+                            Payment completed
+                        </p>
+
+                    </div>
+
+                    `
+                ).join("")
+
+            }
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   ACTIVE RENTAL
+===================================================== */
+
+function showActiveRental() {
+
+    showSimplePage(
+
+        "Active Rental",
+
+        `
+        <h2>
+            🏍️ Royal Enfield Classic 350
+        </h2>
+
+        <p>
+            Owner: Rahul Kumar
+        </p>
+
+        <p>
+            Pickup:
+            15 August
+        </p>
+
+        <p>
+            Return:
+            18 August
+        </p>
+
+        <br>
+
+        <button
+            class="btn primary"
+            onclick="
+            showReturn()
+            ">
+
+            Start Return
+
+        </button>
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   HANDOVER
+===================================================== */
+
+function showHandover() {
+
+    showSimplePage(
+
+        "Pickup & Handover",
+
+        `
+
+        <h2>
+            🤝 Handover Checklist
+        </h2>
+
+        <p>
+            ✓ Identity verified
+        </p>
+
+        <p>
+            ✓ Driving licence checked
+        </p>
+
+        <p>
+            ✓ Vehicle condition checked
+        </p>
+
+        <p>
+            ✓ Fuel recorded
+        </p>
+
+        <p>
+            ✓ Odometer recorded
+        </p>
+
+        <br>
+
+        <button
+            class="btn primary"
+            onclick="
+            showMessage(
+            'Handover confirmed'
+            )
+            ">
+
+            Confirm Handover
+
+        </button>
+
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   RETURN
+===================================================== */
+
+function showReturn() {
+
+    showSimplePage(
+
+        "Return Vehicle",
+
+        `
+
+        <div class="search-grid">
+
+            <div class="field">
+
+                <label>
+                    ODOMETER
+                </label>
+
+                <input
+                    placeholder="18450">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    FUEL
+                </label>
+
+                <input
+                    placeholder="70%">
+
+            </div>
+
+
+            <div class="field full">
+
+                <label>
+                    CONDITION
+                </label>
+
+                <input
+                    placeholder="
+                    Enter vehicle condition
+                    ">
+
+            </div>
+
+        </div>
+
+
+        <br>
+
+
+        <button
+            class="btn primary"
+            onclick="
+            showMessage(
+            'Return submitted for inspection'
+            )
+            ">
+
+            Submit Return
+
+        </button>
+
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   PAYMENTS
+===================================================== */
+
+function showPayments() {
+
+    showSimplePage(
+
+        "Payments",
+
+        `
+
+        <h2>
+            Payment History
+        </h2>
+
+        <br>
+
+        <p>
+            Rental payments:
+            <b>₹8,420</b>
+        </p>
+
+        <p>
+            Security deposits:
+            <b>₹3,000</b>
+        </p>
+
+        <p>
+            Refunds:
+            <b>₹0</b>
+        </p>
+
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   VERIFICATION
+===================================================== */
+
+function showVerification() {
+
+    showSimplePage(
+
+        "Authorization & Verification",
+
+        `
+
+        <h2>
+            Complete your verification
+        </h2>
+
+        <br>
+
+        <p>
+            🪪 Government ID
+        </p>
+
+        <p>
+            🚘 Driving Licence
+        </p>
+
+        <p>
+            📄 RC
+        </p>
+
+        <p>
+            🛡️ Insurance
+        </p>
+
+        <br>
+
+        <input type="file">
+
+        <br><br>
+
+        <button
+            class="btn primary"
+            onclick="
+            showMessage(
+            'Documents submitted for verification'
+            )
+            ">
+
+            Submit Documents
+
+        </button>
+
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   OWNER VEHICLES
+===================================================== */
+
+function showMyVehicles() {
+
+    const content =
+        document.getElementById(
+            "dashboardContent"
+        );
+
+
+    content.innerHTML = `
+
+        <div class="page-title">
+
+            <h1>
+                My Vehicles
+            </h1>
+
+            <p>
+                Manage your vehicle listings.
+            </p>
+
+        </div>
+
+
+        <button
+            class="btn primary"
+            onclick="
+            addVehicle()
+            ">
+
+            + Add Vehicle
+
+        </button>
+
+
+        <br><br>
+
+
+        <div class="vehicle-grid">
+
+            ${vehicles
+                .slice(0, 3)
+                .map(createVehicleCard)
+                .join("")}
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   ADD VEHICLE
+===================================================== */
+
+function addVehicle() {
+
+    document
+        .getElementById("modal")
+        .classList
+        .add("show");
+
+
+    document
+        .getElementById("modalBox")
+        .innerHTML = `
+
+        <div class="modal-head">
+
+            <h2>
+                List Your Vehicle
+            </h2>
+
+            <button
+                class="close"
+                onclick="
+                closeModal()
+                ">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                VEHICLE NAME
+            </label>
+
+            <input
+                id="newVehicle"
+                placeholder="
+                Example: Honda City
+                ">
+
+        </div>
+
+
+        <br>
+
+
+        <div class="field">
+
+            <label>
+                VEHICLE TYPE
+            </label>
+
+            <select id="newVehicleType">
+
+                <option value="bike">
+                    Bike
+                </option>
+
+                <option value="scooter">
+                    Scooter
+                </option>
+
+                <option value="car">
+                    Car
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <br>
+
+
+        <div class="field">
+
+            <label>
+                PRICE PER DAY
+            </label>
+
+            <input
+                id="newVehiclePrice"
+                type="number"
+                placeholder="999">
+
+        </div>
+
+
+        <br>
+
+
+        <div class="field">
+
+            <label>
+                RC DOCUMENT
+            </label>
+
+            <input type="file">
+
+        </div>
+
+
+        <br>
+
+
+        <div class="field">
+
+            <label>
+                INSURANCE
+            </label>
+
+            <input type="file">
+
+        </div>
+
+
+        <br>
+
+
+        <div class="field">
+
+            <label>
+                VEHICLE PHOTOS
+            </label>
+
+            <input
+                type="file"
+                multiple>
+
+        </div>
+
+
+        <br>
+
+
+        <button
+            class="btn primary"
+            style="width:100%"
+            onclick="
+            submitVehicle()
+            ">
+
+            Submit for Verification
+
+        </button>
+
+        `;
+
+}
+
+
+/* =====================================================
+   SUBMIT VEHICLE
+===================================================== */
+
+function submitVehicle() {
+
+    const name =
+        document
+        .getElementById(
+            "newVehicle"
+        )
+        .value
+        .trim();
+
+
+    const price =
+        Number(
+            document
+            .getElementById(
+                "newVehiclePrice"
+            )
+            .value
+        );
+
+
+    if (!name || !price) {
+
+        showMessage(
+            "Please enter vehicle name and price."
+        );
+
+        return;
+
+    }
+
+
+    const type =
+        document
+        .getElementById(
+            "newVehicleType"
+        )
+        .value;
+
+
+    let icon = "🚗";
+
+
+    if (type === "bike") {
+        icon = "🏍️";
+    }
+
+
+    if (type === "scooter") {
+        icon = "🛵";
+    }
+
+
+    vehicles.push({
+
+        id:
+            Date.now(),
+
+        name:
+            name,
+
+        type:
+            type,
+
+        icon:
+            icon,
+
+        owner:
+            user.name,
+
+        location:
+            "Tirupati",
+
+        price:
+            price,
+
+        rating:
+            5
+
+    });
+
+
+    closeModal();
+
+
+    showMessage(
+        "Vehicle submitted for verification."
+    );
+
+
+    showMyVehicles();
+
+}
+
+
+/* =====================================================
+   OWNER REQUESTS
+===================================================== */
+
+function showRequests() {
+
+    showSimplePage(
+
+        "Rental Requests",
+
+        `
+
+        ${ownerRequest(
+            "Dharani",
+            "Royal Enfield Classic 350",
+            "₹1,978"
+        )}
+
+        ${ownerRequest(
+            "Sneha",
+            "Honda Activa 6G",
+            "₹549"
+        )}
+
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   EARNINGS
+===================================================== */
+
+function showEarnings() {
+
+    showSimplePage(
+
+        "Earnings",
+
+        `
+
+        <h2>
+            ₹38,450
+        </h2>
+
+        <p>
+            Your estimated net earnings
+            this month.
+        </p>
+
+        <br>
+
+        <p>
+            Gross:
+            ₹42,720
+        </p>
+
+        <p>
+            NAVIGO service fee:
+            ₹4,270
+        </p>
+
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   PAYOUTS
+===================================================== */
+
+function showPayouts() {
+
+    showSimplePage(
+
+        "Payouts",
+
+        `
+
+        <h2>
+            ₹30,600
+        </h2>
+
+        <p>
+            Next payout to
+            HDFC Bank ****4821
+        </p>
+
+        <br>
+
+        <button
+            class="btn primary"
+            onclick="
+            showMessage(
+            'Payout processing'
+            )
+            ">
+
+            Request Payout
+
+        </button>
+
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   PROFILE
+===================================================== */
+
+function showProfile() {
+
+    showSimplePage(
+
+        "My Profile",
+
+        `
+
+        <h2>
+            ${user.name}
+        </h2>
+
+        <p>
+            Mobile:
+            ${user.mobile || "Not added"}
+        </p>
+
+        <p>
+            Email:
+            ${user.email || "Not added"}
+        </p>
+
+        <p>
+            Current mode:
+            <b>
+                ${user.mode}
+            </b>
+        </p>
+
+        <br>
+
+        <button
+            class="btn primary"
+            onclick="
+            switchMode()
+            ">
+
+            Switch Mode
+
+        </button>
+
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   SIMPLE PAGE
+===================================================== */
+
+function showSimplePage(
+    title,
+    html
+) {
+
+    document
+        .getElementById(
+            "dashboardContent"
+        )
+        .innerHTML = `
+
+        <div class="page-title">
+
+            <div class="eyebrow">
+                NAVIGO
+            </div>
+
+            <h1>
+                ${title}
+            </h1>
+
+        </div>
+
+
+        <div class="d-card">
+
+            <div class="d-card-body">
+
+                ${html}
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   SWITCH MODE
+===================================================== */
+
+function switchMode() {
+
+    user.mode =
+        user.mode === "owner"
+        ? "renter"
+        : "owner";
+
+
+    localStorage.setItem(
+        "navigoUser",
+        JSON.stringify(user)
+    );
+
+
+    renderDashboard();
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout() {
+
+    user = null;
+
+    localStorage.removeItem(
+        "navigoUser"
+    );
+
+
+    document
+        .getElementById(
+            "dashboard"
+        )
+        .style
+        .display = "none";
+
+
+    document
+        .getElementById(
+            "publicWebsite"
+        )
+        .style
+        .display = "block";
+
+
+    showMessage(
+        "You have been logged out."
+    );
+
+}
+
+
+/* =====================================================
+   RENTER DASHBOARD
+===================================================== */
+
+function openRenterDashboard() {
+
+    if (!user) {
+
+        openSignup("renter");
+
+        return;
+
+    }
+
+
+    user.mode = "renter";
+
+
+    localStorage.setItem(
+        "navigoUser",
+        JSON.stringify(user)
+    );
+
+
+    openDashboard();
+
+
+    findVehicles();
+
+}
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+function showMessage(message) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.innerText =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        function () {
+
+            toast.classList.remove(
+                "show"
+            );
+
+        },
+        3000
+    );
+
+}
+
+
+/* =====================================================
+   SCROLL
+===================================================== */
+
+function scrollToSection(id) {
+
+    const element =
+        document.getElementById(id);
+
+
+    if (element) {
+
+        element.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+loadHomeVehicles();
+
+</script>
+
+</body>
+</html>
